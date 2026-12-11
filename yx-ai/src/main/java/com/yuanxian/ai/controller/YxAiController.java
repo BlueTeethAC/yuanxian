@@ -31,20 +31,21 @@ public class YxAiController
     }
 
     /** 同步对话 */
+    /** 同步对话（configId 可选，不传用默认配置） */
     @PreAuthorize("@ss.hasPermi('tool:ai:chat')")
     @PostMapping("/chat")
-    public YxAjaxResult chat(@RequestParam String message)
+    public YxAjaxResult chat(@RequestParam String message, @RequestParam(required = false) Long configId)
     {
-        return YxAjaxResult.success(aiService.chat(message));
+        return YxAjaxResult.success(aiService.chat(message, configId));
     }
 
-    /** 流式对话（SSE，事件 message 为增量文本，事件 end 表示结束） */
+    /** 流式对话（SSE，事件 message 为增量文本，事件 end 表示结束；configId 可选） */
     @PreAuthorize("@ss.hasPermi('tool:ai:chat')")
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter stream(@RequestParam String message)
+    public SseEmitter stream(@RequestParam String message, @RequestParam(required = false) Long configId)
     {
         SseEmitter emitter = new SseEmitter(0L);
-        aiService.stream(message).subscribe(
+        aiService.stream(message, configId).subscribe(
                 chunk -> {
                     try
                     {
