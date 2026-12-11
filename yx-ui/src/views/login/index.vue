@@ -27,7 +27,7 @@
         <div v-if="captchaEnabled" class="field">
           <label>验证码</label>
           <div class="captcha-row">
-            <input v-model.trim="form.code" autocomplete="off" placeholder="请输入验证码" @keyup.enter="handleLogin">
+            <input v-model.trim="form.code" autocomplete="off" placeholder="请输入验证码">
             <img :src="codeUrl" class="captcha" alt="验证码" title="点击刷新" @click="getCode">
           </div>
         </div>
@@ -43,6 +43,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import useUserStore from '@/store/modules/user'
 import { getCodeImg } from '@/api/login'
+import { safeRedirect } from '@/utils/yx'
 
 const router = useRouter()
 const route = useRoute()
@@ -64,6 +65,7 @@ function getCode() {
 }
 
 async function handleLogin() {
+  if (loading.value) return
   if (!form.value.username || !form.value.password) {
     error.value = '请输入用户名和密码'
     return
@@ -76,8 +78,7 @@ async function handleLogin() {
   error.value = ''
   try {
     await userStore.login(form.value)
-    const redirect = route.query.redirect || '/'
-    router.push(redirect)
+    router.push(safeRedirect(route.query.redirect))
   } catch (e) {
     error.value = typeof e === 'string' ? e : (e?.message || '登录失败')
     getCode()

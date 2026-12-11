@@ -1,6 +1,12 @@
 /** 登录状态过期时是否正在弹窗，避免多个 401 重复提示 */
 export const relogin = { show: false }
 
+/** 登录后要跳回的地址：只允许站内路径，防止 redirect 被构造成外部地址（如 //evil.com） */
+export function safeRedirect(url, fallback = '/') {
+  if (typeof url !== 'string' || !/^\/(?![/\\])/.test(url)) return fallback
+  return url
+}
+
 /** 把 params 拼成 url 的查询串（同名key以逗号连接，与后端绑定一致） */
 export function tansParams(params) {
   let result = ''

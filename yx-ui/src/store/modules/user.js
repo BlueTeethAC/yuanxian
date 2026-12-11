@@ -48,17 +48,15 @@ const useUserStore = defineStore('user', {
         })
       })
     },
-    // 退出
+    // 退出：无论后端接口是否成功（如 token 已失效返回 401），都清除本地登录态
     logOut() {
-      return new Promise((resolve, reject) => {
-        logout(this.token).then(() => {
+      return new Promise(resolve => {
+        logout(this.token).catch(() => {}).finally(() => {
           this.token = ''
           this.roles = []
           this.permissions = []
           removeToken()
           resolve()
-        }).catch(error => {
-          reject(error)
         })
       })
     },

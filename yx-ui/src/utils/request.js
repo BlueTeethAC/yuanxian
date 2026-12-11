@@ -33,7 +33,8 @@ service.interceptors.request.use(config => {
   if (checkRepeat && (config.method === 'post' || config.method === 'put')) {
     const requestObj = {
       url: config.url,
-      data: typeof config.data === 'object' ? JSON.stringify(config.data) : config.data,
+      // 密码为 RSA 加密，每次密文不同，比较时排除，否则无法识别重复提交
+      data: typeof config.data === 'object' ? JSON.stringify(config.data, (k, v) => (k === 'password' ? undefined : v)) : config.data,
       time: new Date().getTime()
     }
     const sessionObj = JSON.parse(sessionStorage.getItem('yx-repeat') || 'null')
@@ -76,7 +77,8 @@ service.interceptors.response.use(res => {
       }).then(() => {
         relogin.show = false
         useUserStore().logOut().then(() => {
-          location.href = '/index'
+          // 回登录页，并在重新登录后回到当前页面
+          location.href = '/login?redirect=' + encodeURIComponent(location.pathname + location.search)
         })
       }).catch(() => {
         relogin.show = false
