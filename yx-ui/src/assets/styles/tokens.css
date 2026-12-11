@@ -1,0 +1,136 @@
+/* =====================================================================
+   愿现 Manifest · 设计令牌
+   唯一来源：DESIGN-SYSTEM.md 第 3 节。
+   前缀统一为 --yx-。三张设计稿里混用了无前缀、--ink/--paper 等写法，
+   落地时一律以本文件为准，不再沿用设计稿内的变量名。
+   字体：只用系统字体（不装 Geist / JetBrains Mono）。
+   ===================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* 底色与面板 */
+  --yx-bg: #141413;
+  --yx-panel: #1B1B19;
+  --yx-panel-2: #232321;
+  --yx-panel-3: #2A2A27;
+
+  /* 线 */
+  --yx-line: #2B2B28;
+  --yx-line-2: #3A3A36;
+
+  /* 文字 */
+  --yx-text: #EDECE8;
+  --yx-text-2: #8F8C86;
+  --yx-text-3: #5F5C57;
+
+  /* 强调色：只用于当前状态 / 主操作 / 焦点 */
+  --yx-accent: #E0764A;
+  --yx-accent-hover: #EA8560;
+  --yx-accent-dim: #3A261D;
+  --yx-on-accent: #141413;
+
+  /* 状态色 */
+  --yx-ok: #7FB77E;
+  --yx-warn: #D9A441;
+  --yx-off: #6B6862;
+  --yx-danger: #E5705F;
+  --yx-danger-line: #4A2A25;
+
+  /* 其它 */
+  --yx-knob: #EDECE8;
+  --yx-overlay: rgba(20, 20, 19, 0.6);
+}
+
+[data-theme="light"] {
+  --yx-bg: #F5F4F1;
+  --yx-panel: #FFFFFF;
+  --yx-panel-2: #F3F1EE;
+  --yx-panel-3: #E9E6E1;
+
+  --yx-line: #E5E2DC;
+  --yx-line-2: #CBC6BE;
+
+  --yx-text: #1C1917;
+  --yx-text-2: #68625C;
+  --yx-text-3: #9E978F;
+
+  --yx-accent: #C9572B;
+  --yx-accent-hover: #D9642F;
+  --yx-accent-dim: #F7E3D8;
+  --yx-on-accent: #FFFFFF;
+
+  --yx-ok: #2F8F4E;
+  --yx-warn: #A96E0A;
+  --yx-off: #8A857E;
+  --yx-danger: #C8402F;
+  --yx-danger-line: #EBB9B1;
+
+  --yx-knob: #FFFFFF;
+  --yx-overlay: rgba(28, 25, 23, 0.42);
+}
+
+:root {
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root {
+  /* ---------- 字体（系统字体栈，不下载） ---------- */
+  --yx-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --yx-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  /* 字号 */
+  --yx-fs-title: 20px;      /* 页面标题 500 */
+  --yx-fs-drawer: 16px;     /* 抽屉标题 500 */
+  --yx-fs-body: 13.5px;     /* 正文 */
+  --yx-fs-table: 13px;      /* 表体 */
+  --yx-fs-sub: 12.5px;      /* 次文字 */
+  --yx-fs-label: 10.5px;    /* 小标签，等宽、大写、0.09em 字距 */
+  --yx-fs-metric: 24px;     /* 指标数字 500 */
+
+  /* 只用 400 和 500 */
+  --yx-fw-regular: 400;
+  --yx-fw-medium: 500;
+
+  /* ---------- 圆角 ---------- */
+  --yx-r: 10px;             /* 卡片 */
+  --yx-r-s: 7px;            /* 控件 */
+  --yx-r-l: 12px;           /* 抽屉、命令面板 */
+  --yx-r-c: 14px;           /* C 端卡片 */
+
+  /* ---------- 间距（4px 网格） ---------- */
+  --yx-sp-1: 4px;
+  --yx-sp-2: 6px;
+  --yx-sp-3: 8px;
+  --yx-sp-4: 10px;
+  --yx-sp-5: 12px;
+  --yx-sp-6: 14px;
+  --yx-sp-7: 16px;
+  --yx-sp-8: 18px;
+  --yx-sp-9: 20px;
+  --yx-sp-10: 22px;
+  --yx-sp-11: 28px;
+
+  /* ---------- 布局骨架 ---------- */
+  --yx-side-collapsed: 56px;
+  --yx-side-expanded: 224px;
+  --yx-topbar-h: 56px;
+  --yx-drawer-w: 380px;
+  --yx-cmdk-w: 580px;
+
+  /* ---------- 动效 ---------- */
+  --yx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --yx-d-hover: 150ms;
+  --yx-d-theme: 250ms;
+  --yx-d-slide: 350ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --yx-d-hover: 0ms;
+    --yx-d-theme: 0ms;
+    --yx-d-slide: 0ms;
+  }
+}

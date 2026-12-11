@@ -1,0 +1,10 @@
+# 代码生成
+gen:
+  # 作者
+  author: yuanxian
+  # 默认生成包路径（按模块改名，如 system、business.xxx）
+  packageName: com.yuanxian.system
+  # 自动去除表前缀
+  autoRemovePre: true
+  # 表前缀（生成类名不包含表前缀，多个用逗号分隔）
+  tablePrefix: yx_

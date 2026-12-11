@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.yuanxian</groupId>
+        <artifactId>yuanxian</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>yx-ai</artifactId>
+
+    <description>yx-ai AI 能力</description>
+
+    <dependencies>
+
+        <!-- Spring AI：对话模型（流式、工具调用），版本由 spring-ai-bom 管理 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+        </dependency>
+
+        <!-- 通用工具 -->
+        <dependency>
+            <groupId>com.yuanxian</groupId>
+            <artifactId>yx-common</artifactId>
+        </dependency>
+
+        <!-- 流式输出走 SSE -->
+        <dependency>
+            <groupId>com.yuanxian</groupId>
+            <artifactId>yx-sse</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>
