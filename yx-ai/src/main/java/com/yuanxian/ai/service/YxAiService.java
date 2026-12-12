@@ -1,7 +1,13 @@
 package com.yuanxian.ai.service;
 
+import java.io.IOException;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;
@@ -13,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.retry.support.RetryTemplate;
 import com.yuanxian.ai.domain.YxAiConfig;
+import com.yuanxian.ai.domain.YxAiChatBody;
 import com.yuanxian.ai.mapper.YxAiConfigMapper;
 import com.yuanxian.common.exception.YxServiceException;
 import com.yuanxian.common.utils.YxStringUtils;
@@ -34,6 +41,9 @@ public class YxAiService
 
     /** 按配置缓存客户端，配置变更后重新创建 */
     private final Map<Long, ChatClient> clientCache = new ConcurrentHashMap<>();
+
+    /** 多轮对话最多带入的历史条数 */
+    private static final int MAX_HISTORY = 20;
 
     public YxAiService(ObjectProvider<ChatClient> chatClientProvider)
     {
@@ -74,6 +84,58 @@ public class YxAiService
     public Flux<String> stream(String message, Long configId)
     {
         return client(configId).prompt().user(message).stream().content();
+    }
+
+    /**
+     * 流式对话（多轮）：带上历史消息，模型结合上下文回答
+     *
+     * @param body 本次提问 + 历史消息
+     */
+    public Flux<String> stream(YxAiChatBody body)
+    {
+        return conversation(body).stream().content();
+    }
+
+    /** 同步对话（多轮）：带上历史消息 */
+    public String chat(YxAiChatBody body)
+    {
+        return conversation(body).call().content();
+    }
+
+    /**
+     * 组装多轮对话：历史消息按先后顺序加入，最后是本次提问
+     */
+    private ChatClient.ChatClientRequestSpec conversation(YxAiChatBody body)
+    {
+        if (body == null || YxStringUtils.isEmpty(body.getMessage()))
+        {
+            throw new YxServiceException("提问内容不能为空");
+        }
+        // 历史消息 + 本次提问，作为一组完整的对话消息交给模型
+        List<Message> turns = new ArrayList<>();
+        List<YxAiChatBody.YxAiChatMessage> history = body.getHistory();
+        if (history != null && !history.isEmpty())
+        {
+            // 只保留最近若干条，避免对话过长超出模型上下文
+            int from = Math.max(0, history.size() - MAX_HISTORY);
+            for (YxAiChatBody.YxAiChatMessage item : history.subList(from, history.size()))
+            {
+                if (item == null || YxStringUtils.isEmpty(item.getRole()) || YxStringUtils.isEmpty(item.getContent()))
+                {
+                    continue;
+                }
+                if ("user".equals(item.getRole()))
+                {
+                    turns.add(new UserMessage(item.getContent()));
+                }
+                else if ("assistant".equals(item.getRole()))
+                {
+                    turns.add(new AssistantMessage(item.getContent()));
+                }
+            }
+        }
+        turns.add(new UserMessage(body.getMessage()));
+        return client(body.getConfigId()).prompt().messages(turns);
     }
 
     /**
@@ -132,7 +194,20 @@ public class YxAiService
                 .model(config.getModelName())
                 .build();
         ChatModel chatModel = new OpenAiChatModel(api, options, ToolCallingManager.builder().build(),
-                RetryTemplate.defaultInstance(), ObservationRegistry.NOOP);
+                buildRetryTemplate(), ObservationRegistry.NOOP);
         return ChatClient.builder(chatModel).build();
+    }
+
+    /**
+     * 调用大模型的重试策略：连接被重置等网络抖动时，间隔一段时间后再试，而不是立刻重试
+     */
+    private RetryTemplate buildRetryTemplate()
+    {
+        return RetryTemplate.builder()
+                .maxAttempts(3)
+                .fixedBackoff(800)
+                .retryOn(e -> e instanceof IOException
+                        || (e instanceof Exception && e.getCause() instanceof IOException))
+                .build();
     }
 }

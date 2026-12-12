@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuanxian.ai.mapper.YxAiMessageMapper">
+
+    <resultMap type="YxAiMessage" id="YxAiMessageResult">
+    	<id     property="messageId"      column="message_id"      />
+        <result property="conversationId" column="conversation_id" />
+        <result property="role"           column="role"           />
+        <result property="content"        column="content"        />
+        <result property="createTime"     column="create_time"    />
+    </resultMap>
+
+    <sql id="selectMessageVo">
+        select message_id, conversation_id, role, content, create_time
+		from yx_ai_message
+    </sql>
+
+    <select id="selectMessageList" parameterType="Long" resultMap="YxAiMessageResult">
+        <include refid="selectMessageVo"/>
+        where conversation_id = #{conversationId}
+        order by message_id
+    </select>
+
+    <insert id="insertMessage" parameterType="YxAiMessage" useGeneratedKeys="true" keyProperty="messageId">
+        insert into yx_ai_message (
+			conversation_id,
+			role,
+			content,
+			create_time
+        )values(
+			#{conversationId},
+			#{role},
+			#{content},
+			sysdate()
+		)
+    </insert>
+
+    <update id="updateMessageContent" parameterType="YxAiMessage">
+        update yx_ai_message
+        set content = #{content}
+        where message_id = #{messageId}
+    </update>
+
+    <delete id="deleteLastMessage">
+        delete from yx_ai_message
+        where conversation_id = #{conversationId} and role = #{role}
+        order by message_id desc limit 1
+    </delete>
+
+    <delete id="deleteMessageByConversationIds">
+        delete from yx_ai_message where conversation_id in
+        <foreach item="conversationId" collection="conversationIds" open="(" separator="," close=")">
+        	#{conversationId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -5,6 +5,12 @@
         <h1>{{ greeting }}，{{ user.name }}</h1>
         <p>今天是 {{ today }}。左侧进入各模块，或按 <span class="kbd">Ctrl K</span> 直达。</p>
       </div>
+      <div class="btns">
+        <a class="btn pri" href="/ai-chat" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          AI 会话
+        </a>
+      </div>
     </div>
 
     <div class="metrics">

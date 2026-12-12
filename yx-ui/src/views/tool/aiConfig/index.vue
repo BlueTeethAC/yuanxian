@@ -6,6 +6,10 @@
         <p>大模型服务接入配置，可添加多份并指定一份为默认。点击行在右侧编辑。</p>
       </div>
       <div class="btns">
+        <a class="btn" href="/ai-chat" target="_blank" rel="noopener" title="在新标签页中打开">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          打开会话
+        </a>
         <button v-hasPermi="['tool:aiConfig:add']" class="btn pri" @click="handleAdd">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           新增配置

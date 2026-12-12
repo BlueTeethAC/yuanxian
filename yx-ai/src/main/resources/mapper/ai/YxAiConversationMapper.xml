@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuanxian.ai.mapper.YxAiConversationMapper">
+
+    <resultMap type="YxAiConversation" id="YxAiConversationResult">
+    	<id     property="conversationId"   column="conversation_id"   />
+        <result property="conversationName" column="conversation_name" />
+        <result property="userId"          column="user_id"          />
+        <result property="configId"        column="config_id"        />
+        <result property="modelName"       column="model_name"       />
+        <result property="createTime"      column="create_time"      />
+        <result property="updateTime"      column="update_time"      />
+        <result property="remark"          column="remark"           />
+    </resultMap>
+
+    <sql id="selectConversationVo">
+        select conversation_id, conversation_name, user_id, config_id, model_name, create_time, update_time, remark
+		from yx_ai_conversation
+    </sql>
+
+    <select id="selectConversationListByUserId" parameterType="Long" resultMap="YxAiConversationResult">
+        <include refid="selectConversationVo"/>
+        where user_id = #{userId}
+        order by update_time desc, conversation_id desc
+    </select>
+
+    <select id="selectConversationById" resultMap="YxAiConversationResult">
+        <include refid="selectConversationVo"/>
+        where conversation_id = #{conversationId} and user_id = #{userId}
+    </select>
+
+    <insert id="insertConversation" parameterType="YxAiConversation" useGeneratedKeys="true" keyProperty="conversationId">
+        insert into yx_ai_conversation (
+			conversation_name,
+			user_id,
+			config_id,
+			model_name,
+			create_time,
+			update_time
+        )values(
+			#{conversationName},
+			#{userId},
+			#{configId},
+			#{modelName},
+			sysdate(),
+			sysdate()
+		)
+    </insert>
+
+    <update id="updateConversationName" parameterType="YxAiConversation">
+        update yx_ai_conversation
+        set conversation_name = #{conversationName}
+        where conversation_id = #{conversationId} and user_id = #{userId}
+    </update>
+
+    <update id="touchConversation" parameterType="YxAiConversation">
+        update yx_ai_conversation
+        set update_time = sysdate(),
+            config_id = #{configId},
+            model_name = #{modelName}
+        where conversation_id = #{conversationId}
+    </update>
+
+    <delete id="deleteConversationByIds">
+        delete from yx_ai_conversation where conversation_id in
+        <foreach item="conversationId" collection="conversationIds" open="(" separator="," close=")">
+        	#{conversationId}
+        </foreach>
+        and user_id = #{userId}
+    </delete>
+
+</mapper>

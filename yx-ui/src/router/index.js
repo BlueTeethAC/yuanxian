@@ -23,6 +23,13 @@ export const constantRoutes = [
     component: () => import('@/views/register/index.vue'),
     hidden: true
   },
+  // AI 会话：独立全屏页，不嵌在后台框架里，由首页 / AI 配置页的按钮在新标签页打开
+  {
+    path: '/ai-chat',
+    name: 'AiChat',
+    component: () => import('@/views/ai/chat/index.vue'),
+    hidden: true
+  },
   {
     path: '/:pathMatch(.*)*',
     component: () => import('@/views/common/404.vue'),
