@@ -12,9 +12,10 @@
         <button class="ib" title="切换明暗主题" @click="toggleTheme()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a class="ib" href="/" title="返回后台">
+        <router-link class="console-link" to="/index" title="返回管理控制台">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
-        </a>
+          <span>控制台</span>
+        </router-link>
       </div>
     </header>
 
@@ -485,7 +486,15 @@ onBeforeUnmount(() => {
 }
 .brand b { font-size: 14px; font-weight: var(--yx-fw-medium); }
 .brand .st { margin-left: 6px; font-size: 11.5px; }
-.acts { display: flex; align-items: center; gap: 4px; }
+.acts { display: flex; align-items: center; gap: 6px; }
+.console-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+  border: 1px solid var(--yx-line-2); border-radius: var(--yx-r-s);
+  background: transparent; color: var(--yx-text-2); text-decoration: none;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+  transition: background var(--yx-d-hover), border-color var(--yx-d-hover), color var(--yx-d-hover);
+}
+.console-link:hover { background: var(--yx-panel-2); border-color: var(--yx-text-3); color: var(--yx-text); }
 
 /* ---------- 主体：会话栏 + 消息区 ---------- */
 .body { flex: 1; display: flex; min-height: 0; }

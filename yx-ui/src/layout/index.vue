@@ -16,8 +16,9 @@
             <SidebarLink v-else-if="!hasGroup(r)" :item="r" />
             <template v-else>
               <!-- 一级标题：点击展开 / 收起 -->
-              <div class="grp" :class="{ open: isOpen(r) }" @click="toggleGroup(r)">
-                <span>{{ groupTitle(r) }}</span>
+              <div class="grp" :class="{ open: isOpen(r) }" :title="app.sidebarCollapsed ? groupTitle(r) : ''" @click="toggleGroup(r)">
+                <el-icon class="grp-icon"><component :is="groupIcon(r)" /></el-icon>
+                <span class="grp-title">{{ groupTitle(r) }}</span>
                 <el-icon class="arrow"><ArrowRightBold /></el-icon>
               </div>
               <!-- 展开动画：高度 + 透明度过渡 -->
@@ -130,6 +131,16 @@ const isDark = computed(() => getTheme() === 'dark')
 const menu = computed(() => permission.sidebarRouters.filter(r => !r.hidden))
 const visible = children => (children || []).filter(c => !c.hidden)
 const groupTitle = r => r.meta?.title || ''
+/** 分组图标：优先使用菜单配置；缺失时按分组标题兜底，保证折叠态可识别 */
+const groupIcon = r => {
+  if (r.meta?.icon) return r.meta.icon
+  const title = groupTitle(r)
+  if (title.includes('系统管理')) return 'Setting'
+  if (title.includes('系统监控')) return 'Monitor'
+  if (title.includes('系统工具')) return 'Tools'
+  if (title.includes('业务')) return 'Management'
+  return 'Folder'
+}
 /** 是否为「分组」节点：Layout 目录或 ParentView 子目录（下面挂的是页面） */
 const isGroup = r => !!r.children && r.children.length > 0 && !isExternalLink(r)
 const hasGroup = r => isGroup(r)
@@ -265,10 +276,13 @@ window.addEventListener('keydown', onKey)
 .grp { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; margin-top: 6px; border-radius: var(--yx-r-s); font-family: var(--yx-mono); font-size: 12.5px; font-weight: var(--yx-fw-medium); letter-spacing: 0.07em; text-transform: uppercase; color: var(--yx-text); white-space: nowrap; cursor: pointer; user-select: none; transition: background var(--yx-d-hover), color var(--yx-d-hover); }
 .grp:first-child { margin-top: 0; }
 .grp:hover { background: var(--yx-panel-2); }
+.grp-icon { flex: none; font-size: 16px; color: var(--yx-text-2); }
+.grp-title { overflow: hidden; text-overflow: ellipsis; }
 .grp .arrow { margin-left: auto; font-size: 11px; color: var(--yx-text-3); transition: transform 320ms var(--yx-ease); }
 .grp.open .arrow { transform: rotate(90deg); }
 .yx-app:not(.expanded) .grp { padding: 0; justify-content: center; }
-.yx-app:not(.expanded) .grp .arrow { display: none; }
+.yx-app:not(.expanded) .grp .grp-title, .yx-app:not(.expanded) .grp .arrow { display: none; }
+.yx-app:not(.expanded) .grp .grp-icon { color: var(--yx-text-2); }
 /* 展开动画：grid 行高 0fr → 1fr，按内容真实高度平滑过渡；内容随之上浮淡入 */
 .grp-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--yx-ease); }
 .grp-body.open { grid-template-rows: 1fr; }

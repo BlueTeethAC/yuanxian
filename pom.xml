@@ -38,6 +38,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>17</java.version>
         <druid.version>1.2.25</druid.version>
+        <postgresql.version>42.7.5</postgresql.version>
         <mybatis.boot.version>3.0.4</mybatis.boot.version>
         <pagehelper.boot.version>2.1.0</pagehelper.boot.version>
         <dynamic-ds.version>4.3.1</dynamic-ds.version>
@@ -68,6 +69,13 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>druid-spring-boot-3-starter</artifactId>
                 <version>${druid.version}</version>
+            </dependency>
+
+            <!-- PostgreSQL 驱动（向量库用） -->
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>${postgresql.version}</version>
             </dependency>
 
             <!-- MyBatis -->

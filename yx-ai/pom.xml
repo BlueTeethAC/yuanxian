@@ -22,6 +22,18 @@
             <artifactId>spring-ai-starter-model-openai</artifactId>
         </dependency>
 
+        <!-- Spring AI：向量库（PostgreSQL + pgvector） -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-pgvector-store</artifactId>
+        </dependency>
+
+        <!-- PostgreSQL 驱动（向量库用，与主库 MySQL 分开） -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+
         <!-- 通用工具 -->
         <dependency>
             <groupId>com.yuanxian</groupId>
